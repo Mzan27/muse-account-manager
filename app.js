@@ -603,14 +603,13 @@
   }
 
   function buildGoogleChooserUrl(acc) {
-    const target = encodeURIComponent(sanitizeUrl(acc.url));
     if (acc.email && acc.email.trim()) {
-      return `https://accounts.google.com/AccountChooser?Email=${encodeURIComponent(acc.email.trim())}&continue=${target}`;
+      return `https://accounts.google.com/AccountChooser?Email=${encodeURIComponent(acc.email.trim())}`;
     }
     if (acc.authUser !== '' && acc.authUser !== undefined && acc.authUser !== null) {
-      return `https://accounts.google.com/AccountChooser?authuser=${encodeURIComponent(acc.authUser)}&continue=${target}`;
+      return `https://myaccount.google.com/?authuser=${encodeURIComponent(acc.authUser)}`;
     }
-    return `https://accounts.google.com/AccountChooser?continue=${target}`;
+    return 'https://accounts.google.com/AccountChooser';
   }
 
   function renderAccountCard(acc, allowSelect = false) {
