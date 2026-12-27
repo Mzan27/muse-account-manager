@@ -8,11 +8,13 @@
     en: {
       appTitle: 'Multi Account Manager',
       appSubtitle: 'All your accounts, one place — neatly organized.',
-      sidebarVersion: 'Muse Workspace · v1.0',
+      sidebarVersion: 'Muse Workspace · v1.1',
       localOnlyHint: 'Data is saved locally in your browser.',
       navHome: 'Home',
       navAccounts: 'Accounts',
       navGrid: 'Grid',
+      navPrompts: 'Prompts',
+      navNotebook: 'Notebook',
       navBackup: 'Backup',
       workspaceTitle: 'Your Digital Workspace',
       workspaceSubtitle: 'Tap an account to open its workspace.',
@@ -44,22 +46,50 @@
       deleteBtn: 'Delete',
       gridTitle: 'Workspace Grid',
       gridAuto: 'Auto',
+      promptsTitle: 'Prompts Library',
+      newPromptBtn: 'NEW PROMPT',
+      promptSearchPlaceholder: 'Search prompt title, category, or text...',
+      catMuse: 'Muse',
+      catContent: 'Content',
+      catMedia: 'Image / Video',
+      catWork: 'Work',
+      addPromptModalTitle: 'New Prompt',
+      editPromptModalTitle: 'Edit Prompt',
+      promptFieldTitle: 'Prompt Title',
+      promptFieldCategory: 'Category',
+      promptFieldBody: 'Prompt Text',
+      pinPromptLabel: 'Pin this prompt to the top',
+      notebookTitle: 'Notebook',
+      newNoteBtn: 'NEW NOTE',
+      noteSearchPlaceholder: 'Search notes or linked profile...',
+      addNoteModalTitle: 'New Note',
+      editNoteModalTitle: 'Edit Note',
+      noteFieldTitle: 'Note Title',
+      noteFieldAccount: 'Linked Profile (optional)',
+      noteNoAccount: 'None (general note)',
+      noteFieldBody: 'Note Content',
+      pinNoteLabel: 'Pin this note to the top',
+      copyBtn: 'Copy',
+      emptyPromptsTitle: 'No matching prompts',
+      emptyPromptsDesc: 'Save your favorite Muse prompts so you can copy and reuse them in one tap.',
+      emptyNotesTitle: 'No matching notes',
+      emptyNotesDesc: 'Keep workspace checklists, ideas, and reminders neatly organized here.',
       backupTitle: 'Backup & Export',
       storageSize: 'Local Size',
       lastBackup: 'Last Backup',
       exportJsonTitle: 'Export JSON Backup',
-      exportJsonDesc: 'Download all profiles, tags, notes, and status history in a restorable JSON file.',
+      exportJsonDesc: 'Download all profiles, prompts, notes, tags, and status history in a restorable JSON file.',
       downloadJson: 'Download JSON',
       exportCsvTitle: 'Export CSV Spreadsheet',
       exportCsvDesc: 'Open in Excel or Google Sheets with full Khmer UTF-8 support.',
       downloadCsv: 'Download CSV',
       importJsonTitle: 'Import Backup',
-      importJsonDesc: 'Restore from a previously exported JSON file. Choose Merge or Replace.',
+      importJsonDesc: 'Restore from a previously exported JSON file (supports v1 & v2 backups).',
       importMerge: 'Merge (keep existing)',
       importReplace: 'Replace all',
       chooseJsonFile: 'Choose JSON File',
       copyBackupTitle: 'Quick Copy / Manage',
-      copyBackupDesc: 'Copy JSON to clipboard for sharing, load sample Muse profiles, or clear local data.',
+      copyBackupDesc: 'Copy JSON to clipboard for sharing, load sample data, or clear local accounts.',
       copyJsonBtn: 'Copy JSON to Clipboard',
       loadSampleBtn: 'Load Sample Profiles',
       clearAllBtn: 'Clear All Accounts',
@@ -74,7 +104,7 @@
       fieldNotes: 'Notes (optional)',
       fieldPinned: 'Pin this account to the top',
       cancelBtn: 'Cancel',
-      saveBtn: 'Save Account',
+      saveBtn: 'Save',
       batchModalTitle: 'Batch Create Profiles',
       batchModalIntro: 'Create multiple organized Muse workspace profiles in one step.',
       batchPrefix: 'Name Prefix',
@@ -90,7 +120,7 @@
       copyUrlBtn: 'Copy URL',
       markIdleBtn: 'Mark Idle',
       markOpenBtn: 'Mark Open',
-      editBtn: 'Edit Details',
+      editBtn: 'Edit',
       openWorkspace: 'Open workspace',
       pinToggle: 'Pin / Unpin',
       statusToggle: 'Toggle Page open / Idle',
@@ -108,6 +138,12 @@
       toastSaved: 'Account saved',
       toastUpdated: 'Account updated',
       toastDeleted: 'Account deleted',
+      toastPromptSaved: 'Prompt saved',
+      toastPromptUpdated: 'Prompt updated',
+      toastPromptDeleted: 'Prompt deleted',
+      toastNoteSaved: 'Note saved',
+      toastNoteUpdated: 'Note updated',
+      toastNoteDeleted: 'Note deleted',
       toastBulkCreated: 'Created {n} profiles',
       toastBulkDeleted: 'Deleted {n} profiles',
       toastBulkPinned: 'Pinned {n} profiles',
@@ -116,7 +152,7 @@
       toastExportedCsv: 'CSV spreadsheet downloaded',
       toastCopied: 'Copied to clipboard',
       toastCopyFailed: 'Clipboard copy failed',
-      toastImported: 'Imported {n} profiles',
+      toastImported: 'Imported {n} items',
       toastImportInvalid: 'Invalid backup JSON file',
       toastSampleLoaded: 'Sample Muse profiles loaded',
       toastCleared: 'All accounts cleared',
@@ -124,7 +160,7 @@
       confirmDeleteOne: 'Delete "{name}"?',
       confirmDeleteBulk: 'Delete {n} selected accounts?',
       confirmClearAll: 'Clear ALL saved accounts from this browser? Make sure you exported a backup first.',
-      confirmReplaceImport: 'Replace all existing accounts with {n} imported profiles?',
+      confirmReplaceImport: 'Replace existing data with {n} imported accounts?',
       noAccountsYet: 'No accounts yet',
       addFirstPrompt: 'Tap + ADD ACCOUNT or Batch Create to get started.',
       gridNoNote: 'No notes yet',
@@ -134,11 +170,13 @@
     km: {
       appTitle: 'កម្មវិធីគ្រប់គ្រងគណនីច្រើន',
       appSubtitle: 'គ្រប់គណនីទាំងអស់នៅកន្លែងតែមួយ — រៀបចំបានស្អាត។',
-      sidebarVersion: 'Muse Workspace · v1.0',
+      sidebarVersion: 'Muse Workspace · v1.1',
       localOnlyHint: 'ទិន្នន័យត្រូវបានរក្សាទុកក្នុងកម្មវិធីរុករករបស់អ្នក។',
       navHome: 'ទំព័រដើម',
       navAccounts: 'គណនី',
       navGrid: 'ក្រឡា',
+      navPrompts: 'Prompts',
+      navNotebook: 'កំណត់ត្រា',
       navBackup: 'បម្រុងទុក',
       workspaceTitle: 'កន្លែងធ្វើការឌីជីថលរបស់អ្នក',
       workspaceSubtitle: 'ចុចលើគណនីណាមួយដើម្បីបើកកន្លែងធ្វើការរបស់វា។',
@@ -170,22 +208,50 @@
       deleteBtn: 'លុប',
       gridTitle: 'ទិដ្ឋភាពក្រឡា (Grid)',
       gridAuto: 'ស្វ័យប្រវត្តិ',
+      promptsTitle: 'បណ្ណាល័យ Prompts',
+      newPromptBtn: 'PROMPT ថ្មី',
+      promptSearchPlaceholder: 'ស្វែងរកចំណងជើង ប្រភេទ ឬអត្ថបទ Prompt...',
+      catMuse: 'Muse',
+      catContent: 'មាតិកា',
+      catMedia: 'រូបភាព / វីដេអូ',
+      catWork: 'ការងារ',
+      addPromptModalTitle: 'បង្កើត Prompt ថ្មី',
+      editPromptModalTitle: 'កែប្រែ Prompt',
+      promptFieldTitle: 'ចំណងជើង Prompt',
+      promptFieldCategory: 'ប្រភេទ',
+      promptFieldBody: 'អត្ថបទ Prompt',
+      pinPromptLabel: 'ខ្ទាស់ Prompt នេះនៅខាងលើ',
+      notebookTitle: 'សៀវភៅកំណត់ត្រា (Notebook)',
+      newNoteBtn: 'កំណត់ត្រាថ្មី',
+      noteSearchPlaceholder: 'ស្វែងរកកំណត់ត្រា ឬ Profile...',
+      addNoteModalTitle: 'បង្កើតកំណត់ត្រាថ្មី',
+      editNoteModalTitle: 'កែប្រែកំណត់ត្រា',
+      noteFieldTitle: 'ចំណងជើងកំណត់ត្រា',
+      noteFieldAccount: 'ភ្ជាប់ជាមួយ Profile (ស្រេចចិត្ត)',
+      noteNoAccount: 'គ្មាន (កំណត់ត្រាទូទៅ)',
+      noteFieldBody: 'ខ្លឹមសារកំណត់ត្រា',
+      pinNoteLabel: 'ខ្ទាស់កំណត់ត្រានេះនៅខាងលើ',
+      copyBtn: 'ចម្លង',
+      emptyPromptsTitle: 'រកមិនឃើញ Prompt ទេ',
+      emptyPromptsDesc: 'រក្សាទុក Prompt ដែលអ្នកប្រើញឹកញាប់ ដើម្បីចម្លងយកទៅប្រើបានក្នុងការចុចតែម្ដង។',
+      emptyNotesTitle: 'រកមិនឃើញកំណត់ត្រាទេ',
+      emptyNotesDesc: 'កត់ត្រាគំនិត Checklist ឬការរំលឹកសម្រាប់គណនីនីមួយៗនៅទីនេះ។',
       backupTitle: 'បម្រុងទុក និងនាំចេញ',
       storageSize: 'ទំហំទិន្នន័យ',
       lastBackup: 'បម្រុងទុកចុងក្រោយ',
       exportJsonTitle: 'នាំចេញឯកសារ JSON',
-      exportJsonDesc: 'ទាញយកគណនី ស្លាក កំណត់ចំណាំ និងស្ថានភាពទាំងអស់ជាឯកសារ JSON ដើម្បីស្ដារវិញបាន។',
+      exportJsonDesc: 'ទាញយកគណនី Prompts កំណត់ត្រា ស្លាក និងស្ថានភាពទាំងអស់ជាឯកសារ JSON ដើម្បីស្ដារវិញបាន។',
       downloadJson: 'ទាញយក JSON',
       exportCsvTitle: 'នាំចេញតារាង CSV',
       exportCsvDesc: 'បើកក្នុង Excel ឬ Google Sheets បានដោយគាំទ្រអក្សរខ្មែរ UTF-8 ពេញលេញ។',
       downloadCsv: 'ទាញយក CSV',
       importJsonTitle: 'នាំចូលទិន្នន័យ (Import)',
-      importJsonDesc: 'ស្ដារគណនីពីឯកសារ JSON ដែលបាននាំចេញពីមុន។ ជ្រើសបញ្ចូលបន្ថែម ឬជំនួសទាំងអស់។',
+      importJsonDesc: 'ស្ដារទិន្នន័យពីឯកសារ JSON (គាំទ្រទាំង v1 និង v2)។',
       importMerge: 'បញ្ចូលបន្ថែម (រក្សាចាស់)',
       importReplace: 'ជំនួសទាំងអស់',
       chooseJsonFile: 'ជ្រើសឯកសារ JSON',
       copyBackupTitle: 'ចម្លងរហ័ស / គ្រប់គ្រង',
-      copyBackupDesc: 'ចម្លង JSON ទុកផ្ញើរហ័ស ផ្ទុកគណនីគំរូ Muse ឬលុបទិន្នន័យទាំងអស់។',
+      copyBackupDesc: 'ចម្លង JSON ទុកផ្ញើរហ័ស ផ្ទុកគណនីគំរូ ឬលុបទិន្នន័យទាំងអស់។',
       copyJsonBtn: 'ចម្លង JSON',
       loadSampleBtn: 'ផ្ទុកគណនីគំរូ',
       clearAllBtn: 'លុបគណនីទាំងអស់',
@@ -200,7 +266,7 @@
       fieldNotes: 'កំណត់ចំណាំ (ស្រេចចិត្ត)',
       fieldPinned: 'ខ្ទាស់គណនីនេះនៅខាងលើ',
       cancelBtn: 'បោះបង់',
-      saveBtn: 'រក្សាទុកគណនី',
+      saveBtn: 'រក្សាទុក',
       batchModalTitle: 'បង្កើត Profile ច្រើនក្នុងពេលតែមួយ',
       batchModalIntro: 'បង្កើតគម្រោង Workspace សម្រាប់ Muse ច្រើនភ្លាមៗក្នុងជំហានតែមួយ។',
       batchPrefix: 'បុព្វបទឈ្មោះ (Prefix)',
@@ -216,7 +282,7 @@
       copyUrlBtn: 'ចម្លងតំណ',
       markIdleBtn: 'ដាក់សម្រាក',
       markOpenBtn: 'ដាក់កំពុងបើក',
-      editBtn: 'កែប្រែព័ត៌មាន',
+      editBtn: 'កែប្រែ',
       openWorkspace: 'បើកកន្លែងធ្វើការ',
       pinToggle: 'ខ្ទាស់ / ដោះខ្ទាស់',
       statusToggle: 'ប្ដូរស្ថានភាព កំពុងបើក / សម្រាក',
@@ -234,6 +300,12 @@
       toastSaved: 'បានរក្សាទុកគណនី',
       toastUpdated: 'បានកែប្រែគណនី',
       toastDeleted: 'បានលុបគណនី',
+      toastPromptSaved: 'បានរក្សាទុក Prompt',
+      toastPromptUpdated: 'បានកែប្រែ Prompt',
+      toastPromptDeleted: 'បានលុប Prompt',
+      toastNoteSaved: 'បានរក្សាទុកកំណត់ត្រា',
+      toastNoteUpdated: 'បានកែប្រែកំណត់ត្រា',
+      toastNoteDeleted: 'បានលុបកំណត់ត្រា',
       toastBulkCreated: 'បានបង្កើត {n} Profile',
       toastBulkDeleted: 'បានលុប {n} Profile',
       toastBulkPinned: 'បានខ្ទាស់ {n} Profile',
@@ -242,7 +314,7 @@
       toastExportedCsv: 'បានទាញយកតារាង CSV',
       toastCopied: 'បានចម្លងទុករួចរាល់',
       toastCopyFailed: 'មិនអាចចម្លងបានទេ',
-      toastImported: 'បាននាំចូល {n} Profile',
+      toastImported: 'បាននាំចូល {n} ធាតុ',
       toastImportInvalid: 'ឯកសារ JSON មិនត្រឹមត្រូវទេ',
       toastSampleLoaded: 'បានផ្ទុកគណនីគំរូ Muse',
       toastCleared: 'បានលុបគណនីទាំងអស់',
@@ -250,7 +322,7 @@
       confirmDeleteOne: 'តើអ្នកចង់លុប "{name}" មែនទេ?',
       confirmDeleteBulk: 'តើអ្នកចង់លុបគណនីដែលបានជ្រើស {n} មែនទេ?',
       confirmClearAll: 'តើអ្នកចង់លុបគណនីទាំងអស់មែនទេ? សូមប្រាកដថាអ្នកបាននាំចេញឯកសារបម្រុងទុកសិន។',
-      confirmReplaceImport: 'ជំនួសគណនីទាំងអស់ដោយ Profile ដែលនាំចូល {n} មែនទេ?',
+      confirmReplaceImport: 'ជំនួសទិន្នន័យចាស់ដោយគណនីដែលនាំចូល {n} មែនទេ?',
       noAccountsYet: 'មិនទាន់មានគណនីនៅឡើយទេ',
       addFirstPrompt: 'ចុច បន្ថែមគណនី ឬ បង្កើតច្រើន ដើម្បីចាប់ផ្ដើម។',
       gridNoNote: 'មិនទាន់មានកំណត់ចំណាំ',
@@ -284,18 +356,71 @@
     }));
   }
 
+  function generateSamplePrompts() {
+    const now = Date.now();
+    return [
+      {
+        id: `prm_${now}_1`,
+        title: 'Daily Muse Checklist',
+        category: 'Muse',
+        tag: 'daily',
+        body: 'Help me organize my top 3 priorities for today. Ask before submitting any forms, changing settings, or making payments.',
+        pinned: true,
+        updatedAt: now - 12 * 60000
+      },
+      {
+        id: `prm_${now}_2`,
+        title: 'Khmer Social Caption Writer',
+        category: 'Content',
+        tag: 'khmer',
+        body: 'Write a short, friendly Facebook/Telegram post in natural Khmer about a new phone arrival. Include 3 bullet highlights and a clear call to action.',
+        pinned: false,
+        updatedAt: now - 65 * 60000
+      },
+      {
+        id: `prm_${now}_3`,
+        title: 'Short Video Script Idea',
+        category: 'Media',
+        tag: 'video',
+        body: 'Create a 30-second TikTok/Reels script with a strong hook (first 3 seconds), 3 quick tips, and a closing question to drive comments.',
+        pinned: false,
+        updatedAt: now - 3 * 3600000
+      }
+    ];
+  }
+
+  function generateSampleNotes(accounts = []) {
+    const now = Date.now();
+    const linked = accounts[0] ? accounts[0].name : 'Muse 5';
+    return [
+      {
+        id: `note_${now}_1`,
+        title: 'Workspace Setup Reminder',
+        accountName: linked,
+        body: 'Keep each Muse workspace in its own browser profile for separate logins. Export a JSON backup after creating new profiles.',
+        pinned: true,
+        updatedAt: now - 18 * 60000
+      }
+    ];
+  }
+
+  const initialAccounts = generateSampleAccounts();
   const defaultState = {
     lang: 'en',
     theme: 'light',
     activeTab: 'home',
     gridCols: 'auto',
     lastBackupAt: null,
-    accounts: generateSampleAccounts()
+    accounts: initialAccounts,
+    prompts: generateSamplePrompts(),
+    notes: generateSampleNotes(initialAccounts)
   };
 
   let state = loadState();
   let accountsFilter = 'all';
   let gridFilter = 'all';
+  let promptsFilter = 'all';
+  let notesFilter = 'all';
   let selectMode = false;
   let selectedIds = new Set();
   let activeMenuId = null;
@@ -306,13 +431,16 @@
       const raw = localStorage.getItem(STORAGE_KEY);
       if (!raw) return { ...defaultState };
       const parsed = JSON.parse(raw);
+      const loadedAccounts = Array.isArray(parsed.accounts) ? parsed.accounts : generateSampleAccounts();
       return {
         lang: parsed.lang === 'km' ? 'km' : 'en',
         theme: parsed.theme === 'dark' ? 'dark' : 'light',
-        activeTab: ['home', 'accounts', 'grid', 'backup'].includes(parsed.activeTab) ? parsed.activeTab : 'home',
+        activeTab: ['home', 'accounts', 'grid', 'prompts', 'notebook', 'backup'].includes(parsed.activeTab) ? parsed.activeTab : 'home',
         gridCols: ['auto', '2', '3'].includes(parsed.gridCols) ? parsed.gridCols : 'auto',
         lastBackupAt: parsed.lastBackupAt || null,
-        accounts: Array.isArray(parsed.accounts) ? parsed.accounts : generateSampleAccounts()
+        accounts: loadedAccounts,
+        prompts: Array.isArray(parsed.prompts) ? parsed.prompts : generateSamplePrompts(),
+        notes: Array.isArray(parsed.notes) ? parsed.notes : generateSampleNotes(loadedAccounts)
       };
     } catch {
       return { ...defaultState };
@@ -445,7 +573,7 @@
   }
 
   function setTab(tab) {
-    if (!['home', 'accounts', 'grid', 'backup'].includes(tab)) return;
+    if (!['home', 'accounts', 'grid', 'prompts', 'notebook', 'backup'].includes(tab)) return;
     state.activeTab = tab;
     saveState();
 
@@ -453,7 +581,9 @@
       p.classList.toggle('active', p.id === `panel-${tab}`);
     });
     document.querySelectorAll('[data-tab]').forEach((btn) => {
-      btn.classList.toggle('active', btn.getAttribute('data-tab') === tab);
+      const btnTab = btn.getAttribute('data-tab');
+      const isMobPromptsActive = btn.id === 'mob-tab-prompts' && tab === 'notebook';
+      btn.classList.toggle('active', btnTab === tab || isMobPromptsActive);
     });
 
     window.scrollTo({ top: 0, behavior: 'smooth' });
@@ -521,6 +651,8 @@
     document.getElementById('stat-pinned').textContent = pinnedCount;
     document.getElementById('home-accounts-count').textContent = total;
     document.getElementById('side-accounts-count').textContent = total;
+    document.getElementById('side-prompts-count').textContent = state.prompts.length;
+    document.getElementById('side-notes-count').textContent = state.notes.length;
 
     const sorted = sortAccounts(state.accounts);
     const continueBanner = document.getElementById('continue-banner');
@@ -624,8 +756,120 @@
     grid.innerHTML = tiles + addTile;
   }
 
+  function categoryLabel(cat) {
+    if (cat === 'Content') return t('catContent');
+    if (cat === 'Media') return t('catMedia');
+    if (cat === 'Work') return t('catWork');
+    return t('catMuse');
+  }
+
+  function categoryClass(cat) {
+    if (cat === 'Content') return 'cat-pill cat-content';
+    if (cat === 'Media') return 'cat-pill cat-media';
+    if (cat === 'Work') return 'cat-pill cat-work';
+    return 'cat-pill';
+  }
+
+  function renderPrompts() {
+    const query = (document.getElementById('prompts-search').value || '').trim().toLowerCase();
+    document.getElementById('prompts-tab-count').textContent = state.prompts.length;
+    const list = [...state.prompts]
+      .sort((a, b) => (Boolean(b.pinned) - Boolean(a.pinned)) || ((b.updatedAt || 0) - (a.updatedAt || 0)))
+      .filter((p) => {
+        if (promptsFilter === 'pinned' && !p.pinned) return false;
+        if (promptsFilter !== 'all' && promptsFilter !== 'pinned' && p.category !== promptsFilter) return false;
+        if (!query) return true;
+        return `${p.title} ${p.category} ${p.tag || ''} ${p.body}`.toLowerCase().includes(query);
+      });
+
+    const container = document.getElementById('prompts-list');
+    if (list.length === 0) {
+      container.innerHTML = `
+        <div class="empty-state">
+          <h3>${escapeHtml(t('emptyPromptsTitle'))}</h3>
+          <p>${escapeHtml(t('emptyPromptsDesc'))}</p>
+          <button type="button" class="btn-primary btn-sm" data-empty-lib="prompt">+ ${escapeHtml(t('newPromptBtn'))}</button>
+        </div>
+      `;
+      return;
+    }
+
+    container.innerHTML = list.map((p) => `
+      <article class="library-card">
+        <div class="library-card-head">
+          <div class="library-card-title-group">
+            <h3 class="library-card-title">${escapeHtml(p.title)}</h3>
+            <div class="library-meta-row">
+              <span class="${categoryClass(p.category)}">${escapeHtml(categoryLabel(p.category))}</span>
+              ${p.tag ? `<span class="tag-pill">${escapeHtml(p.tag)}</span>` : ''}
+              <span>${escapeHtml(formatRelative(p.updatedAt))}</span>
+            </div>
+          </div>
+          <button type="button" class="pin-btn ${p.pinned ? 'active' : ''}" data-prompt-action="pin" data-id="${escapeHtml(p.id)}" aria-label="Pin prompt">${p.pinned ? '★' : '☆'}</button>
+        </div>
+        <p class="library-card-body">${escapeHtml(p.body)}</p>
+        <div class="library-card-footer">
+          <button type="button" class="btn-primary btn-xs" data-prompt-action="copy" data-id="${escapeHtml(p.id)}">${escapeHtml(t('copyBtn'))}</button>
+          <div class="library-actions">
+            <button type="button" class="btn-secondary btn-xs" data-prompt-action="edit" data-id="${escapeHtml(p.id)}">${escapeHtml(t('editBtn'))}</button>
+            <button type="button" class="btn-danger-outline btn-xs" data-prompt-action="delete" data-id="${escapeHtml(p.id)}">${escapeHtml(t('deleteBtn'))}</button>
+          </div>
+        </div>
+      </article>
+    `).join('');
+  }
+
+  function renderNotes() {
+    const query = (document.getElementById('notes-search').value || '').trim().toLowerCase();
+    document.getElementById('notes-tab-count').textContent = state.notes.length;
+    const list = [...state.notes]
+      .sort((a, b) => (Boolean(b.pinned) - Boolean(a.pinned)) || ((b.updatedAt || 0) - (a.updatedAt || 0)))
+      .filter((n) => {
+        if (notesFilter === 'pinned' && !n.pinned) return false;
+        if (!query) return true;
+        return `${n.title} ${n.accountName || ''} ${n.body}`.toLowerCase().includes(query);
+      });
+
+    const container = document.getElementById('notes-list');
+    if (list.length === 0) {
+      container.innerHTML = `
+        <div class="empty-state">
+          <h3>${escapeHtml(t('emptyNotesTitle'))}</h3>
+          <p>${escapeHtml(t('emptyNotesDesc'))}</p>
+          <button type="button" class="btn-primary btn-sm" data-empty-lib="note">+ ${escapeHtml(t('newNoteBtn'))}</button>
+        </div>
+      `;
+      return;
+    }
+
+    container.innerHTML = list.map((n) => `
+      <article class="library-card">
+        <div class="library-card-head">
+          <div class="library-card-title-group">
+            <h3 class="library-card-title">${escapeHtml(n.title)}</h3>
+            <div class="library-meta-row">
+              ${n.accountName ? `<span class="tag-pill">${escapeHtml(n.accountName)}</span>` : ''}
+              <span>${escapeHtml(formatRelative(n.updatedAt))}</span>
+            </div>
+          </div>
+          <button type="button" class="pin-btn ${n.pinned ? 'active' : ''}" data-note-action="pin" data-id="${escapeHtml(n.id)}" aria-label="Pin note">${n.pinned ? '★' : '☆'}</button>
+        </div>
+        <p class="library-card-body">${escapeHtml(n.body)}</p>
+        <div class="library-card-footer">
+          <button type="button" class="btn-secondary btn-xs" data-note-action="copy" data-id="${escapeHtml(n.id)}">${escapeHtml(t('copyBtn'))}</button>
+          <div class="library-actions">
+            <button type="button" class="btn-secondary btn-xs" data-note-action="edit" data-id="${escapeHtml(n.id)}">${escapeHtml(t('editBtn'))}</button>
+            <button type="button" class="btn-danger-outline btn-xs" data-note-action="delete" data-id="${escapeHtml(n.id)}">${escapeHtml(t('deleteBtn'))}</button>
+          </div>
+        </div>
+      </article>
+    `).join('');
+  }
+
   function renderBackup() {
     document.getElementById('backup-count').textContent = state.accounts.length;
+    document.getElementById('backup-prompts-count').textContent = state.prompts.length;
+    document.getElementById('backup-notes-count').textContent = state.notes.length;
     const raw = JSON.stringify(state);
     const kb = (new Blob([raw]).size / 1024).toFixed(1);
     document.getElementById('backup-size').textContent = `${kb} KB`;
@@ -640,6 +884,8 @@
     renderHome();
     renderAccounts();
     renderGrid();
+    renderPrompts();
+    renderNotes();
     renderBackup();
   }
 
@@ -722,6 +968,33 @@
     openModal('modal-workspace');
   }
 
+  function openPromptModal(existing = null) {
+    document.getElementById('modal-prompt-title').textContent = existing ? t('editPromptModalTitle') : t('addPromptModalTitle');
+    document.getElementById('prompt-id').value = existing ? existing.id : '';
+    document.getElementById('prompt-title').value = existing ? existing.title : '';
+    document.getElementById('prompt-category').value = existing ? (existing.category || 'Muse') : 'Muse';
+    document.getElementById('prompt-tag').value = existing ? (existing.tag || '') : '';
+    document.getElementById('prompt-body').value = existing ? (existing.body || '') : '';
+    document.getElementById('prompt-pinned').checked = existing ? Boolean(existing.pinned) : false;
+    openModal('modal-prompt');
+    setTimeout(() => document.getElementById('prompt-title').focus(), 40);
+  }
+
+  function openNoteModal(existing = null) {
+    document.getElementById('modal-note-title').textContent = existing ? t('editNoteModalTitle') : t('addNoteModalTitle');
+    document.getElementById('note-id').value = existing ? existing.id : '';
+    document.getElementById('note-title').value = existing ? existing.title : '';
+    const select = document.getElementById('note-account');
+    const options = [`<option value="">${escapeHtml(t('noteNoAccount'))}</option>`]
+      .concat(sortAccounts(state.accounts).map((a) => `<option value="${escapeHtml(a.name)}">${escapeHtml(a.name)}</option>`));
+    select.innerHTML = options.join('');
+    select.value = existing ? (existing.accountName || '') : '';
+    document.getElementById('note-body').value = existing ? (existing.body || '') : '';
+    document.getElementById('note-pinned').checked = existing ? Boolean(existing.pinned) : false;
+    openModal('modal-note');
+    setTimeout(() => document.getElementById('note-title').focus(), 40);
+  }
+
   function openContextMenu(id) {
     const acc = state.accounts.find((a) => a.id === id);
     if (!acc) return;
@@ -743,12 +1016,21 @@
   }
 
   function exportJsonBackup(singleAccount = null) {
-    const payload = {
-      app: 'Multi Account Manager - Muse Workspace',
-      version: 1,
-      exportedAt: new Date().toISOString(),
-      accounts: singleAccount ? [singleAccount] : state.accounts
-    };
+    const payload = singleAccount
+      ? {
+          app: 'Multi Account Manager - Muse Workspace',
+          version: 2,
+          exportedAt: new Date().toISOString(),
+          accounts: [singleAccount]
+        }
+      : {
+          app: 'Multi Account Manager - Muse Workspace',
+          version: 2,
+          exportedAt: new Date().toISOString(),
+          accounts: state.accounts,
+          prompts: state.prompts,
+          notes: state.notes
+        };
     const dateStamp = new Date().toISOString().slice(0, 10);
     const fname = singleAccount
       ? `muse-profile-${singleAccount.name.toLowerCase().replace(/[^a-z0-9]+/g, '-')}.json`
@@ -804,6 +1086,31 @@
     };
   }
 
+  function normalizeImportedPrompt(raw, idx) {
+    if (!raw || typeof raw !== 'object' || !raw.title || !raw.body) return null;
+    return {
+      id: typeof raw.id === 'string' && raw.id.trim() ? raw.id.trim() : `prm_imp_${Date.now()}_${idx}`,
+      title: String(raw.title).trim().slice(0, 80),
+      category: ['Muse', 'Content', 'Media', 'Work'].includes(raw.category) ? raw.category : 'Muse',
+      tag: String(raw.tag || '').trim().slice(0, 30),
+      body: String(raw.body).trim().slice(0, 2000),
+      pinned: Boolean(raw.pinned),
+      updatedAt: Number(raw.updatedAt) || Date.now()
+    };
+  }
+
+  function normalizeImportedNote(raw, idx) {
+    if (!raw || typeof raw !== 'object' || !raw.title || !raw.body) return null;
+    return {
+      id: typeof raw.id === 'string' && raw.id.trim() ? raw.id.trim() : `note_imp_${Date.now()}_${idx}`,
+      title: String(raw.title).trim().slice(0, 80),
+      accountName: String(raw.accountName || '').trim().slice(0, 60),
+      body: String(raw.body).trim().slice(0, 3000),
+      pinned: Boolean(raw.pinned),
+      updatedAt: Number(raw.updatedAt) || Date.now()
+    };
+  }
+
   function handleImportFile(file) {
     if (!file) return;
     const reader = new FileReader();
@@ -813,24 +1120,36 @@
         const list = Array.isArray(parsed) ? parsed : (Array.isArray(parsed.accounts) ? parsed.accounts : null);
         if (!list) throw new Error('bad format');
         const cleaned = list.map((item, i) => normalizeImportedAccount(item, i)).filter(Boolean);
-        if (cleaned.length === 0) throw new Error('empty');
+        const importedPrompts = Array.isArray(parsed.prompts) ? parsed.prompts.map((item, i) => normalizeImportedPrompt(item, i)).filter(Boolean) : [];
+        const importedNotes = Array.isArray(parsed.notes) ? parsed.notes.map((item, i) => normalizeImportedNote(item, i)).filter(Boolean) : [];
+        if (cleaned.length === 0 && importedPrompts.length === 0 && importedNotes.length === 0) throw new Error('empty');
 
         const mode = document.getElementById('import-mode').value;
         if (mode === 'replace') {
           if (!confirm(t('confirmReplaceImport', { n: cleaned.length }))) return;
           state.accounts = cleaned;
+          if (Array.isArray(parsed.prompts)) state.prompts = importedPrompts;
+          if (Array.isArray(parsed.notes)) state.notes = importedNotes;
         } else {
-          const existingIds = new Set(state.accounts.map((a) => a.id));
+          const existingAccIds = new Set(state.accounts.map((a) => a.id));
           cleaned.forEach((acc, i) => {
-            if (existingIds.has(acc.id)) {
-              acc.id = `muse_mrg_${Date.now()}_${i}`;
-            }
+            if (existingAccIds.has(acc.id)) acc.id = `muse_mrg_${Date.now()}_${i}`;
             state.accounts.push(acc);
+          });
+          const existingPrmIds = new Set(state.prompts.map((p) => p.id));
+          importedPrompts.forEach((prm, i) => {
+            if (existingPrmIds.has(prm.id)) prm.id = `prm_mrg_${Date.now()}_${i}`;
+            state.prompts.push(prm);
+          });
+          const existingNoteIds = new Set(state.notes.map((n) => n.id));
+          importedNotes.forEach((note, i) => {
+            if (existingNoteIds.has(note.id)) note.id = `note_mrg_${Date.now()}_${i}`;
+            state.notes.push(note);
           });
         }
         saveState();
         renderAll();
-        showToast(t('toastImported', { n: cleaned.length }));
+        showToast(t('toastImported', { n: cleaned.length + importedPrompts.length + importedNotes.length }));
       } catch {
         showToast(t('toastImportInvalid'));
       }
@@ -1212,6 +1531,145 @@
       showToast(t('toastDeleted'));
     });
 
+    // Prompts Library & Notebook events
+    document.getElementById('btn-new-prompt').addEventListener('click', () => openPromptModal());
+    document.getElementById('btn-new-note').addEventListener('click', () => openNoteModal());
+    document.getElementById('prompts-search').addEventListener('input', renderPrompts);
+    document.getElementById('notes-search').addEventListener('input', renderNotes);
+
+    document.querySelectorAll('#prompts-filter-chips .filter-chip').forEach((chip) => {
+      chip.addEventListener('click', () => {
+        promptsFilter = chip.getAttribute('data-prompt-filter');
+        document.querySelectorAll('#prompts-filter-chips .filter-chip').forEach((c) => c.classList.remove('active'));
+        chip.classList.add('active');
+        renderPrompts();
+      });
+    });
+
+    document.querySelectorAll('#notes-filter-chips .filter-chip').forEach((chip) => {
+      chip.addEventListener('click', () => {
+        notesFilter = chip.getAttribute('data-note-filter');
+        document.querySelectorAll('#notes-filter-chips .filter-chip').forEach((c) => c.classList.remove('active'));
+        chip.classList.add('active');
+        renderNotes();
+      });
+    });
+
+    document.getElementById('form-prompt').addEventListener('submit', (e) => {
+      e.preventDefault();
+      const id = document.getElementById('prompt-id').value;
+      const title = document.getElementById('prompt-title').value.trim();
+      const category = document.getElementById('prompt-category').value;
+      const tag = document.getElementById('prompt-tag').value.trim();
+      const body = document.getElementById('prompt-body').value.trim();
+      const pinned = document.getElementById('prompt-pinned').checked;
+      if (!title || !body) return;
+      const now = Date.now();
+      if (id) {
+        const ex = state.prompts.find((p) => p.id === id);
+        if (ex) {
+          Object.assign(ex, { title, category, tag, body, pinned, updatedAt: now });
+          showToast(t('toastPromptUpdated'));
+        }
+      } else {
+        state.prompts.unshift({ id: `prm_${now}_${Math.floor(Math.random() * 1000)}`, title, category, tag, body, pinned, updatedAt: now });
+        showToast(t('toastPromptSaved'));
+      }
+      saveState();
+      closeModal('modal-prompt');
+      renderAll();
+    });
+
+    document.getElementById('form-note').addEventListener('submit', (e) => {
+      e.preventDefault();
+      const id = document.getElementById('note-id').value;
+      const title = document.getElementById('note-title').value.trim();
+      const accountName = document.getElementById('note-account').value;
+      const body = document.getElementById('note-body').value.trim();
+      const pinned = document.getElementById('note-pinned').checked;
+      if (!title || !body) return;
+      const now = Date.now();
+      if (id) {
+        const ex = state.notes.find((n) => n.id === id);
+        if (ex) {
+          Object.assign(ex, { title, accountName, body, pinned, updatedAt: now });
+          showToast(t('toastNoteUpdated'));
+        }
+      } else {
+        state.notes.unshift({ id: `note_${now}_${Math.floor(Math.random() * 1000)}`, title, accountName, body, pinned, updatedAt: now });
+        showToast(t('toastNoteSaved'));
+      }
+      saveState();
+      closeModal('modal-note');
+      renderAll();
+    });
+
+    document.getElementById('main-content').addEventListener('click', async (e) => {
+      const emptyLib = e.target.closest('[data-empty-lib]');
+      if (emptyLib) {
+        if (emptyLib.getAttribute('data-empty-lib') === 'prompt') openPromptModal();
+        else openNoteModal();
+        return;
+      }
+
+      const prmBtn = e.target.closest('[data-prompt-action]');
+      if (prmBtn) {
+        const act = prmBtn.getAttribute('data-prompt-action');
+        const id = prmBtn.getAttribute('data-id');
+        const prm = state.prompts.find((p) => p.id === id);
+        if (!prm) return;
+        if (act === 'pin') {
+          prm.pinned = !prm.pinned;
+          saveState();
+          renderPrompts();
+        } else if (act === 'copy') {
+          try {
+            await navigator.clipboard.writeText(prm.body);
+            showToast(t('toastCopied'));
+          } catch {
+            showToast(t('toastCopyFailed'));
+          }
+        } else if (act === 'edit') {
+          openPromptModal(prm);
+        } else if (act === 'delete') {
+          if (!confirm(t('confirmDeleteOne', { name: prm.title }))) return;
+          state.prompts = state.prompts.filter((p) => p.id !== id);
+          saveState();
+          renderAll();
+          showToast(t('toastPromptDeleted'));
+        }
+        return;
+      }
+
+      const noteBtn = e.target.closest('[data-note-action]');
+      if (noteBtn) {
+        const act = noteBtn.getAttribute('data-note-action');
+        const id = noteBtn.getAttribute('data-id');
+        const note = state.notes.find((n) => n.id === id);
+        if (!note) return;
+        if (act === 'pin') {
+          note.pinned = !note.pinned;
+          saveState();
+          renderNotes();
+        } else if (act === 'copy') {
+          try {
+            await navigator.clipboard.writeText(`${note.title}\n\n${note.body}`);
+            showToast(t('toastCopied'));
+          } catch {
+            showToast(t('toastCopyFailed'));
+          }
+        } else if (act === 'edit') {
+          openNoteModal(note);
+        } else if (act === 'delete') {
+          if (!confirm(t('confirmDeleteOne', { name: note.title }))) return;
+          state.notes = state.notes.filter((n) => n.id !== id);
+          saveState();
+          renderAll();
+          showToast(t('toastNoteDeleted'));
+        }
+      }
+    });
+
     // Backup tab actions
     document.getElementById('btn-export-json').addEventListener('click', () => exportJsonBackup());
     document.getElementById('btn-export-csv').addEventListener('click', exportCsvBackup);
@@ -1222,7 +1680,7 @@
     });
     document.getElementById('btn-copy-json').addEventListener('click', async () => {
       try {
-        const payload = JSON.stringify({ version: 1, accounts: state.accounts }, null, 2);
+        const payload = JSON.stringify({ version: 2, accounts: state.accounts, prompts: state.prompts, notes: state.notes }, null, 2);
         await navigator.clipboard.writeText(payload);
         showToast(t('toastCopied'));
       } catch {

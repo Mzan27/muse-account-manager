@@ -29,7 +29,7 @@
         </div>
         <div class="brand-copy">
           <span class="brand-title-sm" data-i18n="appTitle">Multi Account Manager</span>
-          <span class="brand-subtitle-sm" data-i18n="sidebarVersion">Muse Workspace · v1.0</span>
+          <span class="brand-subtitle-sm" data-i18n="sidebarVersion">Muse Workspace · v1.1</span>
         </div>
       </div>
 
@@ -46,6 +46,16 @@
         <button type="button" class="nav-link" data-tab="grid" id="side-tab-grid">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg>
           <span data-i18n="navGrid">Grid</span>
+        </button>
+        <button type="button" class="nav-link" data-tab="prompts" id="side-tab-prompts">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M19 21l-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z" stroke-linejoin="round"/></svg>
+          <span data-i18n="navPrompts">Prompts</span>
+          <span class="nav-count" id="side-prompts-count">0</span>
+        </button>
+        <button type="button" class="nav-link" data-tab="notebook" id="side-tab-notebook">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/><line x1="9" y1="8" x2="16" y2="8"/><line x1="9" y1="12" x2="14" y2="12"/></svg>
+          <span data-i18n="navNotebook">Notebook</span>
+          <span class="nav-count" id="side-notes-count">0</span>
         </button>
         <button type="button" class="nav-link" data-tab="backup" id="side-tab-backup">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/></svg>
@@ -161,17 +171,17 @@
             </span>
             <span class="tool-label" data-i18n="batchCreate">Batch Create</span>
           </button>
-          <button type="button" class="tool-tile" data-jump="grid" id="qa-grid">
-            <span class="tool-icon bg-indigo">
-              <svg viewBox="0 0 24 24" fill="none" stroke="#ffffff" stroke-width="2"><rect x="4" y="4" width="6.5" height="6.5" rx="1.2"/><rect x="13.5" y="4" width="6.5" height="6.5" rx="1.2"/><rect x="4" y="13.5" width="6.5" height="6.5" rx="1.2"/><rect x="13.5" y="13.5" width="6.5" height="6.5" rx="1.2"/></svg>
-            </span>
-            <span class="tool-label" data-i18n="navGrid">Grid</span>
-          </button>
-          <button type="button" class="tool-tile" data-jump="accounts" id="qa-accounts">
+          <button type="button" class="tool-tile" data-jump="prompts" id="qa-prompts">
             <span class="tool-icon bg-teal">
-              <svg viewBox="0 0 24 24" fill="none" stroke="#ffffff" stroke-width="2"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M19 8v6M22 11h-6"/></svg>
+              <svg viewBox="0 0 24 24" fill="none" stroke="#ffffff" stroke-width="2"><path d="M19 21l-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z" stroke-linejoin="round"/></svg>
             </span>
-            <span class="tool-label" data-i18n="addAccountShort">Add One</span>
+            <span class="tool-label" data-i18n="navPrompts">Prompts</span>
+          </button>
+          <button type="button" class="tool-tile" data-jump="notebook" id="qa-notebook">
+            <span class="tool-icon bg-indigo">
+              <svg viewBox="0 0 24 24" fill="none" stroke="#ffffff" stroke-width="2"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/><line x1="9" y1="8" x2="16" y2="8"/><line x1="9" y1="12" x2="14" y2="12"/></svg>
+            </span>
+            <span class="tool-label" data-i18n="navNotebook">Notebook</span>
           </button>
           <button type="button" class="tool-tile" data-jump="backup" id="qa-backup">
             <span class="tool-icon bg-magenta">
@@ -270,6 +280,68 @@
         <div class="workspace-grid" id="workspace-grid"></div>
       </section>
 
+      <!-- TAB: PROMPTS LIBRARY -->
+      <section class="tab-panel" id="panel-prompts" aria-labelledby="side-tab-prompts">
+        <div class="subtab-switch" role="tablist" aria-label="Prompts and Notebook switcher">
+          <button type="button" class="subtab-pill active" data-tab="prompts" id="subtab-from-prompts-p" data-i18n="navPrompts">Prompts</button>
+          <button type="button" class="subtab-pill" data-tab="notebook" id="subtab-from-prompts-n" data-i18n="navNotebook">Notebook</button>
+        </div>
+
+        <div class="section-header compact">
+          <h2 class="section-title"><span data-i18n="promptsTitle">Prompts Library</span> (<span id="prompts-tab-count">0</span>)</h2>
+          <button type="button" class="btn-primary btn-sm" id="btn-new-prompt">
+            <span>+</span>
+            <span data-i18n="newPromptBtn">NEW PROMPT</span>
+          </button>
+        </div>
+
+        <div class="controls-card">
+          <div class="search-wrap">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+            <input type="search" id="prompts-search" class="search-input" data-i18n-placeholder="promptSearchPlaceholder" placeholder="Search prompt title, category, or text..." autocomplete="off" />
+          </div>
+          <div class="chip-strip" id="prompts-filter-chips">
+            <button type="button" class="filter-chip active" data-prompt-filter="all" data-i18n="filterAll">All</button>
+            <button type="button" class="filter-chip" data-prompt-filter="Muse" data-i18n="catMuse">Muse</button>
+            <button type="button" class="filter-chip" data-prompt-filter="Content" data-i18n="catContent">Content</button>
+            <button type="button" class="filter-chip" data-prompt-filter="Media" data-i18n="catMedia">Image / Video</button>
+            <button type="button" class="filter-chip" data-prompt-filter="Work" data-i18n="catWork">Work</button>
+            <button type="button" class="filter-chip" data-prompt-filter="pinned" data-i18n="filterPinned">Pinned</button>
+          </div>
+        </div>
+
+        <div class="library-list" id="prompts-list"></div>
+      </section>
+
+      <!-- TAB: NOTEBOOK -->
+      <section class="tab-panel" id="panel-notebook" aria-labelledby="side-tab-notebook">
+        <div class="subtab-switch" role="tablist" aria-label="Prompts and Notebook switcher">
+          <button type="button" class="subtab-pill" data-tab="prompts" id="subtab-from-notes-p" data-i18n="navPrompts">Prompts</button>
+          <button type="button" class="subtab-pill active" data-tab="notebook" id="subtab-from-notes-n" data-i18n="navNotebook">Notebook</button>
+        </div>
+
+        <div class="section-header compact">
+          <h2 class="section-title"><span data-i18n="notebookTitle">Notebook</span> (<span id="notes-tab-count">0</span>)</h2>
+          <button type="button" class="btn-primary btn-sm" id="btn-new-note">
+            <span>+</span>
+            <span data-i18n="newNoteBtn">NEW NOTE</span>
+          </button>
+        </div>
+
+        <div class="controls-card">
+          <div class="search-wrap">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+            <input type="search" id="notes-search" class="search-input" data-i18n-placeholder="noteSearchPlaceholder" placeholder="Search notes or linked profile..." autocomplete="off" />
+          </div>
+          <div class="chip-strip" id="notes-filter-chips">
+            <button type="button" class="filter-chip active" data-note-filter="all" data-i18n="filterAll">All</button>
+            <button type="button" class="filter-chip" data-note-filter="pinned" data-i18n="filterPinned">Pinned</button>
+          </div>
+        </div>
+
+        <div class="library-list" id="notes-list"></div>
+      </section>
+
       <!-- TAB: BACKUP -->
       <section class="tab-panel" id="panel-backup" aria-labelledby="side-tab-backup">
         <div class="section-header compact">
@@ -278,10 +350,18 @@
 
         <!-- Storage Status Card -->
         <div class="surface-card backup-status-card">
-          <div class="backup-stats">
+          <div class="backup-stats backup-stats-5">
             <div>
               <span class="backup-metric" id="backup-count">0</span>
-              <span class="stat-label" data-i18n="statTotal">Total</span>
+              <span class="stat-label" data-i18n="navAccounts">Accounts</span>
+            </div>
+            <div>
+              <span class="backup-metric" id="backup-prompts-count">0</span>
+              <span class="stat-label" data-i18n="navPrompts">Prompts</span>
+            </div>
+            <div>
+              <span class="backup-metric" id="backup-notes-count">0</span>
+              <span class="stat-label" data-i18n="navNotebook">Notes</span>
             </div>
             <div>
               <span class="backup-metric" id="backup-size">0 KB</span>
@@ -351,7 +431,7 @@
     </main>
 
     <!-- Mobile Bottom Floating Pill Navigation -->
-    <nav class="bottom-nav" aria-label="Mobile navigation">
+    <nav class="bottom-nav bottom-nav-5" aria-label="Mobile navigation">
       <button type="button" class="bottom-nav-item active" data-tab="home" id="mob-tab-home">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 10.5L12 3l9 7.5V20a1 1 0 0 1-1 1h-5.5v-6.5h-5V21H4a1 1 0 0 1-1-1v-9.5z" stroke-linejoin="round"/></svg>
         <span data-i18n="navHome">Home</span>
@@ -363,6 +443,10 @@
       <button type="button" class="bottom-nav-item" data-tab="grid" id="mob-tab-grid">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg>
         <span data-i18n="navGrid">Grid</span>
+      </button>
+      <button type="button" class="bottom-nav-item" data-tab="prompts" id="mob-tab-prompts">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M19 21l-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z" stroke-linejoin="round"/></svg>
+        <span data-i18n="navPrompts">Prompts</span>
       </button>
       <button type="button" class="bottom-nav-item" data-tab="backup" id="mob-tab-backup">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/></svg>
@@ -554,6 +638,85 @@
         <button type="button" class="menu-item" id="menu-export-one" data-i18n="exportSingleBtn">Export single JSON</button>
         <button type="button" class="menu-item danger" id="menu-delete" data-i18n="deleteBtn">Delete</button>
       </div>
+    </div>
+  </div>
+
+  <!-- MODAL: Add / Edit Prompt -->
+  <div class="modal-backdrop hidden" id="modal-prompt" role="dialog" aria-modal="true" aria-labelledby="modal-prompt-title">
+    <div class="modal-sheet">
+      <div class="modal-header">
+        <h2 id="modal-prompt-title" data-i18n="addPromptModalTitle">New Prompt</h2>
+        <button type="button" class="icon-btn" data-close="modal-prompt" aria-label="Close">&times;</button>
+      </div>
+      <form id="form-prompt" class="modal-body">
+        <input type="hidden" id="prompt-id" />
+        <label class="form-field">
+          <span data-i18n="promptFieldTitle">Prompt Title</span>
+          <input type="text" id="prompt-title" required maxlength="80" placeholder="e.g. Daily Muse Checklist" />
+        </label>
+        <div class="form-row-2">
+          <label class="form-field">
+            <span data-i18n="promptFieldCategory">Category</span>
+            <select id="prompt-category" class="select-input">
+              <option value="Muse" data-i18n="catMuse">Muse</option>
+              <option value="Content" data-i18n="catContent">Content</option>
+              <option value="Media" data-i18n="catMedia">Image / Video</option>
+              <option value="Work" data-i18n="catWork">Work</option>
+            </select>
+          </label>
+          <label class="form-field">
+            <span data-i18n="fieldTag">Tag</span>
+            <input type="text" id="prompt-tag" maxlength="30" placeholder="khmer, daily" />
+          </label>
+        </div>
+        <label class="form-field">
+          <span data-i18n="promptFieldBody">Prompt Text</span>
+          <textarea id="prompt-body" rows="5" required maxlength="2000" placeholder="Write your reusable prompt here..."></textarea>
+        </label>
+        <label class="checkbox-field">
+          <input type="checkbox" id="prompt-pinned" />
+          <span data-i18n="pinPromptLabel">Pin this prompt to the top</span>
+        </label>
+        <div class="modal-footer">
+          <button type="button" class="btn-secondary" data-close="modal-prompt" data-i18n="cancelBtn">Cancel</button>
+          <button type="submit" class="btn-primary" id="btn-save-prompt" data-i18n="saveBtn">Save</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- MODAL: Add / Edit Note -->
+  <div class="modal-backdrop hidden" id="modal-note" role="dialog" aria-modal="true" aria-labelledby="modal-note-title">
+    <div class="modal-sheet">
+      <div class="modal-header">
+        <h2 id="modal-note-title" data-i18n="addNoteModalTitle">New Note</h2>
+        <button type="button" class="icon-btn" data-close="modal-note" aria-label="Close">&times;</button>
+      </div>
+      <form id="form-note" class="modal-body">
+        <input type="hidden" id="note-id" />
+        <label class="form-field">
+          <span data-i18n="noteFieldTitle">Note Title</span>
+          <input type="text" id="note-title" required maxlength="80" placeholder="e.g. Account setup reminders" />
+        </label>
+        <label class="form-field">
+          <span data-i18n="noteFieldAccount">Linked Profile (optional)</span>
+          <select id="note-account" class="select-input">
+            <option value="" data-i18n="noteNoAccount">None (general note)</option>
+          </select>
+        </label>
+        <label class="form-field">
+          <span data-i18n="noteFieldBody">Note Content</span>
+          <textarea id="note-body" rows="5" required maxlength="3000" placeholder="Write workspace notes, ideas, or reminders... (avoid storing passwords)"></textarea>
+        </label>
+        <label class="checkbox-field">
+          <input type="checkbox" id="note-pinned" />
+          <span data-i18n="pinNoteLabel">Pin this note to the top</span>
+        </label>
+        <div class="modal-footer">
+          <button type="button" class="btn-secondary" data-close="modal-note" data-i18n="cancelBtn">Cancel</button>
+          <button type="submit" class="btn-primary" id="btn-save-note" data-i18n="saveBtn">Save</button>
+        </div>
+      </form>
     </div>
   </div>
 
