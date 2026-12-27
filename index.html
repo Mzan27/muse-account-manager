@@ -479,9 +479,19 @@
           </label>
         </div>
         <label class="form-field">
-          <span data-i18n="fieldEmail">Account Email / Handle (optional)</span>
-          <input type="text" id="field-email" maxlength="100" placeholder="name@example.com" />
+          <span data-i18n="fieldEmail">Google Account (Email)</span>
+          <input type="text" id="field-email" maxlength="100" placeholder="name@gmail.com" />
         </label>
+        <div class="form-row-2">
+          <label class="form-field">
+            <span data-i18n="fieldBrowserProfile">Browser Profile</span>
+            <input type="text" id="field-profile" maxlength="60" placeholder="Profile 1" />
+          </label>
+          <label class="form-field">
+            <span data-i18n="fieldAuthUser">Google authuser</span>
+            <input type="number" id="field-authuser" min="0" max="99" placeholder="0" />
+          </label>
+        </div>
         <label class="form-field">
           <span data-i18n="fieldUrl">Workspace URL</span>
           <input type="url" id="field-url" placeholder="https://muse.ai" value="https://muse.ai" />
@@ -542,6 +552,10 @@
           </label>
         </div>
         <label class="checkbox-field">
+          <input type="checkbox" id="batch-auto-profile" />
+          <span data-i18n="batchAutoProfile">Auto-fill Browser Profile (e.g. Profile 1, Profile 2)</span>
+        </label>
+        <label class="checkbox-field">
           <input type="checkbox" id="batch-pad" />
           <span data-i18n="batchPadLabel">Pad numbers (e.g. Muse 01, Muse 02)</span>
         </label>
@@ -593,8 +607,16 @@
             <code id="ws-profile-id">—</code>
           </div>
           <div class="ws-meta-item">
-            <span class="ws-meta-label" data-i18n="fieldEmail">Account Email / Handle</span>
+            <span class="ws-meta-label" data-i18n="fieldEmail">Google Account</span>
             <strong id="ws-email">—</strong>
+          </div>
+          <div class="ws-meta-item">
+            <span class="ws-meta-label" data-i18n="fieldBrowserProfile">Browser Profile</span>
+            <strong id="ws-profile">—</strong>
+          </div>
+          <div class="ws-meta-item">
+            <span class="ws-meta-label" data-i18n="fieldAuthUser">Google authuser</span>
+            <strong id="ws-authuser">—</strong>
           </div>
         </div>
 
@@ -609,6 +631,10 @@
 
         <div class="ws-actions">
           <a id="ws-open-link" href="https://muse.ai" target="_blank" rel="noopener noreferrer" class="btn-lime-solid full-width" data-i18n="launchUrlBtn">Launch Workspace URL</a>
+          <div id="ws-google-actions" class="form-row-2 hidden">
+            <a id="ws-google-login" href="https://accounts.google.com" target="_blank" rel="noopener noreferrer" class="btn-secondary hidden" style="text-align:center;" data-i18n="googleLoginBtn">Open Google Account</a>
+            <button type="button" class="btn-secondary hidden" id="ws-copy-cmd" data-i18n="copyChromeCmdBtn">Copy Chrome Launch Cmd</button>
+          </div>
           <div class="form-row-2">
             <button type="button" class="btn-secondary" id="ws-copy-url" data-i18n="copyUrlBtn">Copy URL</button>
             <button type="button" class="btn-secondary" id="ws-toggle-status" data-i18n="markIdleBtn">Mark Idle</button>

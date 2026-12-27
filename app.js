@@ -99,7 +99,9 @@
       fieldName: 'Profile Name',
       fieldService: 'Service',
       fieldTag: 'Tag',
-      fieldEmail: 'Account Email / Handle (optional)',
+      fieldEmail: 'Google Account (Email)',
+      fieldBrowserProfile: 'Browser Profile',
+      fieldAuthUser: 'Google authuser',
       fieldUrl: 'Workspace URL',
       fieldNotes: 'Notes (optional)',
       fieldPinned: 'Pin this account to the top',
@@ -110,6 +112,7 @@
       batchPrefix: 'Name Prefix',
       batchCount: 'Quantity (1–100)',
       batchStart: 'Start Number',
+      batchAutoProfile: 'Auto-fill Browser Profile (e.g. Profile 1, Profile 2)',
       batchPadLabel: 'Pad numbers (e.g. Muse 01, Muse 02)',
       batchPinLabel: 'Pin all created profiles',
       batchPreviewLabel: 'Preview:',
@@ -117,6 +120,8 @@
       profileIdLabel: 'Profile ID',
       wsBrowserTip: 'Tip: Opening the link launches a new tab. For separate logins at the same time, use separate browser profiles or containers.',
       launchUrlBtn: 'Launch Workspace URL',
+      googleLoginBtn: 'Open Google Account',
+      copyChromeCmdBtn: 'Copy Chrome Launch Cmd',
       copyUrlBtn: 'Copy URL',
       markIdleBtn: 'Mark Idle',
       markOpenBtn: 'Mark Open',
@@ -151,6 +156,7 @@
       toastExportedJson: 'JSON backup downloaded',
       toastExportedCsv: 'CSV spreadsheet downloaded',
       toastCopied: 'Copied to clipboard',
+      toastCopiedCmd: 'Copied Chrome launch command',
       toastCopyFailed: 'Clipboard copy failed',
       toastImported: 'Imported {n} items',
       toastImportInvalid: 'Invalid backup JSON file',
@@ -261,7 +267,9 @@
       fieldName: 'ឈ្មោះ Profile',
       fieldService: 'សេវាកម្ម',
       fieldTag: 'ស្លាក (Tag)',
-      fieldEmail: 'អ៊ីមែល / ឈ្មោះគណនី (ស្រេចចិត្ត)',
+      fieldEmail: 'គណនី Google (អ៊ីមែល)',
+      fieldBrowserProfile: 'Browser Profile',
+      fieldAuthUser: 'Google authuser',
       fieldUrl: 'តំណ Workspace URL',
       fieldNotes: 'កំណត់ចំណាំ (ស្រេចចិត្ត)',
       fieldPinned: 'ខ្ទាស់គណនីនេះនៅខាងលើ',
@@ -272,6 +280,7 @@
       batchPrefix: 'បុព្វបទឈ្មោះ (Prefix)',
       batchCount: 'ចំនួន (1–100)',
       batchStart: 'លេខចាប់ផ្ដើម',
+      batchAutoProfile: 'បំពេញ Browser Profile ស្វ័យប្រវត្តិ (ឧ. Profile 1, Profile 2)',
       batchPadLabel: 'ដាក់លេខ 0 ខាងមុខ (ឧ. Muse 01, Muse 02)',
       batchPinLabel: 'ខ្ទាស់ Profile ដែលបង្កើតទាំងអស់',
       batchPreviewLabel: 'មើលជាមុន៖',
@@ -279,6 +288,8 @@
       profileIdLabel: 'លេខសម្គាល់ Profile',
       wsBrowserTip: 'គន្លឹះ៖ ការចុចបើកតំណនឹងបើកផ្ទាំងថ្មី (New tab)។ ដើម្បីចូលគណនីផ្សេងគ្នាក្នុងពេលតែមួយ សូមប្រើ Browser profile ដាច់ដោយឡែក។',
       launchUrlBtn: 'បើកតំណ Workspace',
+      googleLoginBtn: 'បើកគណនី Google',
+      copyChromeCmdBtn: 'ចម្លងពាក្យបញ្ជា Chrome',
       copyUrlBtn: 'ចម្លងតំណ',
       markIdleBtn: 'ដាក់សម្រាក',
       markOpenBtn: 'ដាក់កំពុងបើក',
@@ -313,6 +324,7 @@
       toastExportedJson: 'បានទាញយកឯកសារ JSON',
       toastExportedCsv: 'បានទាញយកតារាង CSV',
       toastCopied: 'បានចម្លងទុករួចរាល់',
+      toastCopiedCmd: 'បានចម្លងពាក្យបញ្ជា Chrome',
       toastCopyFailed: 'មិនអាចចម្លងបានទេ',
       toastImported: 'បាននាំចូល {n} ធាតុ',
       toastImportInvalid: 'ឯកសារ JSON មិនត្រឹមត្រូវទេ',
@@ -515,7 +527,7 @@
       if (filter === 'never' && acc.status !== 'never') return false;
       if (filter === 'pinned' && !acc.pinned) return false;
       if (!q) return true;
-      const haystack = `${acc.name} ${acc.service} ${acc.tag || ''} ${acc.email || ''} ${acc.notes || ''}`.toLowerCase();
+      const haystack = `${acc.name} ${acc.service} ${acc.tag || ''} ${acc.email || ''} ${acc.browserProfile || ''} ${acc.authUser ?? ''} ${acc.notes || ''}`.toLowerCase();
       return haystack.includes(q);
     });
   }
@@ -590,11 +602,31 @@
     renderAll();
   }
 
+  function buildGoogleChooserUrl(acc) {
+    const target = encodeURIComponent(sanitizeUrl(acc.url));
+    if (acc.email && acc.email.trim()) {
+      return `https://accounts.google.com/AccountChooser?Email=${encodeURIComponent(acc.email.trim())}&continue=${target}`;
+    }
+    if (acc.authUser !== '' && acc.authUser !== undefined && acc.authUser !== null) {
+      return `https://accounts.google.com/AccountChooser?authuser=${encodeURIComponent(acc.authUser)}&continue=${target}`;
+    }
+    return `https://accounts.google.com/AccountChooser?continue=${target}`;
+  }
+
   function renderAccountCard(acc, allowSelect = false) {
     const isSelected = selectedIds.has(acc.id);
     const serviceTag = escapeHtml(acc.service || 'Muse');
     const customTag = acc.tag && acc.tag.trim() && acc.tag.trim().toLowerCase() !== (acc.service || '').trim().toLowerCase()
       ? `<span class="tag-pill">${escapeHtml(acc.tag.trim())}</span>`
+      : '';
+    const profileTag = acc.browserProfile && acc.browserProfile.trim()
+      ? `<span class="tag-pill">${escapeHtml(acc.browserProfile.trim())}</span>`
+      : '';
+    const authTag = acc.authUser !== '' && acc.authUser !== undefined && acc.authUser !== null
+      ? `<span class="tag-pill">G#${escapeHtml(String(acc.authUser))}</span>`
+      : '';
+    const emailRow = acc.email && acc.email.trim()
+      ? `<div class="account-status-row"><span>${escapeHtml(acc.email.trim())}</span></div>`
       : '';
     const pinIcon = acc.pinned ? `<span class="pin-badge" title="Pinned">★</span>` : '';
     const dotClass = acc.status === 'open' ? 'status-dot open' : 'status-dot';
@@ -611,8 +643,11 @@
             <span class="account-name">${escapeHtml(acc.name)}</span>
             <span class="tag-pill">${serviceTag}</span>
             ${customTag}
+            ${profileTag}
+            ${authTag}
             ${pinIcon}
           </div>
+          ${emailRow}
           <div class="account-status-row">
             <span class="${dotClass}"></span>
             <span>${escapeHtml(statusLabel(acc.status))} · ${escapeHtml(formatRelative(acc.lastOpenedAt || acc.createdAt))}</span>
@@ -909,6 +944,8 @@
     document.getElementById('field-service').value = existing ? (existing.service || 'Muse') : 'Muse';
     document.getElementById('field-tag').value = existing ? (existing.tag || '') : 'muse';
     document.getElementById('field-email').value = existing ? (existing.email || '') : '';
+    document.getElementById('field-profile').value = existing ? (existing.browserProfile || '') : '';
+    document.getElementById('field-authuser').value = existing && existing.authUser !== undefined && existing.authUser !== null ? existing.authUser : '';
     document.getElementById('field-url').value = existing ? (existing.url || DEFAULT_URL) : DEFAULT_URL;
     document.getElementById('field-notes').value = existing ? (existing.notes || '') : '';
     document.getElementById('field-pinned').checked = existing ? Boolean(existing.pinned) : false;
@@ -961,8 +998,18 @@
     document.getElementById('ws-tag').textContent = acc.tag || '—';
     document.getElementById('ws-profile-id').textContent = acc.id;
     document.getElementById('ws-email').textContent = acc.email || '—';
+    document.getElementById('ws-profile').textContent = acc.browserProfile || '—';
+    const hasAuth = acc.authUser !== '' && acc.authUser !== undefined && acc.authUser !== null;
+    document.getElementById('ws-authuser').textContent = hasAuth ? `authuser=${acc.authUser}` : '—';
     document.getElementById('ws-notes').value = acc.notes || '';
     document.getElementById('ws-open-link').href = sanitizeUrl(acc.url);
+    const hasGoogle = Boolean((acc.email && acc.email.trim()) || hasAuth);
+    const hasProfile = Boolean(acc.browserProfile && acc.browserProfile.trim());
+    document.getElementById('ws-google-actions').classList.toggle('hidden', !(hasGoogle || hasProfile));
+    const googleLink = document.getElementById('ws-google-login');
+    googleLink.classList.toggle('hidden', !hasGoogle);
+    if (hasGoogle) googleLink.href = buildGoogleChooserUrl(acc);
+    document.getElementById('ws-copy-cmd').classList.toggle('hidden', !hasProfile);
     document.getElementById('ws-toggle-status').textContent = acc.status === 'open' ? t('markIdleBtn') : t('markOpenBtn');
 
     openModal('modal-workspace');
@@ -1045,7 +1092,7 @@
   }
 
   function exportCsvBackup() {
-    const headers = ['ID', 'Name', 'Service', 'Tag', 'Email', 'URL', 'Status', 'Pinned', 'Notes', 'CreatedAt', 'LastOpenedAt'];
+    const headers = ['ID', 'Name', 'Service', 'Tag', 'GoogleEmail', 'BrowserProfile', 'AuthUser', 'URL', 'Status', 'Pinned', 'Notes', 'CreatedAt', 'LastOpenedAt'];
     const csvCell = (val) => `"${String(val ?? '').replace(/"/g, '""')}"`;
     const rows = state.accounts.map((a) => [
       a.id,
@@ -1053,6 +1100,8 @@
       a.service,
       a.tag,
       a.email,
+      a.browserProfile || '',
+      a.authUser ?? '',
       a.url,
       a.status,
       a.pinned ? 'yes' : 'no',
@@ -1077,6 +1126,8 @@
       service: String(raw.service || 'Muse').trim().slice(0, 30),
       tag: String(raw.tag || '').trim().slice(0, 30),
       email: String(raw.email || '').trim().slice(0, 100),
+      browserProfile: String(raw.browserProfile || '').trim().slice(0, 60),
+      authUser: raw.authUser !== undefined && raw.authUser !== null ? String(raw.authUser).trim().slice(0, 10) : '',
       url: sanitizeUrl(raw.url || DEFAULT_URL),
       notes: String(raw.notes || '').trim().slice(0, 300),
       status: ['open', 'idle', 'never'].includes(raw.status) ? raw.status : 'never',
@@ -1227,6 +1278,8 @@
       const service = document.getElementById('field-service').value.trim() || 'Muse';
       const tag = document.getElementById('field-tag').value.trim();
       const email = document.getElementById('field-email').value.trim();
+      const browserProfile = document.getElementById('field-profile').value.trim();
+      const authUser = document.getElementById('field-authuser').value.trim();
       const url = sanitizeUrl(document.getElementById('field-url').value);
       const notes = document.getElementById('field-notes').value.trim();
       const pinned = document.getElementById('field-pinned').checked;
@@ -1235,7 +1288,7 @@
       if (id) {
         const existing = state.accounts.find((a) => a.id === id);
         if (existing) {
-          Object.assign(existing, { name, service, tag, email, url, notes, pinned });
+          Object.assign(existing, { name, service, tag, email, browserProfile, authUser, url, notes, pinned });
           showToast(t('toastUpdated'));
         }
       } else {
@@ -1246,6 +1299,8 @@
           service,
           tag,
           email,
+          browserProfile,
+          authUser,
           url,
           notes,
           pinned,
@@ -1276,6 +1331,7 @@
       const tag = document.getElementById('batch-tag').value.trim();
       const service = document.getElementById('batch-service').value.trim() || 'Muse';
       const url = sanitizeUrl(document.getElementById('batch-url').value);
+      const autoProfile = document.getElementById('batch-auto-profile').checked;
       const pad = document.getElementById('batch-pad').checked;
       const pin = document.getElementById('batch-pin').checked;
       const width = Math.max(2, String(start + count - 1).length);
@@ -1290,6 +1346,8 @@
           service,
           tag,
           email: '',
+          browserProfile: autoProfile ? `Profile ${num}` : '',
+          authUser: '',
           url,
           notes: '',
           status: 'never',
@@ -1433,6 +1491,20 @@
       try {
         await navigator.clipboard.writeText(sanitizeUrl(acc.url));
         showToast(t('toastCopied'));
+      } catch {
+        showToast(t('toastCopyFailed'));
+      }
+    });
+
+    document.getElementById('ws-copy-cmd').addEventListener('click', async () => {
+      const acc = state.accounts.find((a) => a.id === activeWorkspaceId);
+      if (!acc || !acc.browserProfile) return;
+      const safeProf = String(acc.browserProfile).replace(/"/g, '\\"');
+      const safeUrl = sanitizeUrl(acc.url).replace(/"/g, '\\"');
+      const cmd = `chrome --profile-directory="${safeProf}" "${safeUrl}"`;
+      try {
+        await navigator.clipboard.writeText(cmd);
+        showToast(t('toastCopiedCmd'));
       } catch {
         showToast(t('toastCopyFailed'));
       }
