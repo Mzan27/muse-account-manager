@@ -1,0 +1,565 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>Multi Account Manager — Muse Workspace</title>
+  <meta name="description" content="Organize Muse AI account profiles in one place with batch profile creation, grid view, and JSON/CSV backup. Supports English and Khmer." />
+  <meta name="theme-color" content="#6528e0" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+  <meta name="apple-mobile-web-app-title" content="Muse Manager" />
+  <link rel="manifest" href="./manifest.json" />
+  <link rel="icon" type="image/svg+xml" href="./icon.svg" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Khmer:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <!-- Desktop Sidebar Navigation -->
+    <aside class="sidebar" aria-label="Primary navigation">
+      <div class="sidebar-brand">
+        <div class="brand-badge" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" class="icon-shield">
+            <path d="M12 3L19 5.8V11.2C19 15.8 16 19.2 12 21C8 19.2 5 15.8 5 11.2V5.8L12 3Z" fill="#ffffff" />
+            <path d="M9.1 12.1L11.2 14.2L15.2 9.9" stroke="#5b21b6" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" />
+          </svg>
+        </div>
+        <div class="brand-copy">
+          <span class="brand-title-sm" data-i18n="appTitle">Multi Account Manager</span>
+          <span class="brand-subtitle-sm" data-i18n="sidebarVersion">Muse Workspace · v1.0</span>
+        </div>
+      </div>
+
+      <nav class="sidebar-nav" id="sidebar-nav">
+        <button type="button" class="nav-link active" data-tab="home" id="side-tab-home">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 10.5L12 3l9 7.5V20a1 1 0 0 1-1 1h-5.5v-6.5h-5V21H4a1 1 0 0 1-1-1v-9.5z" stroke-linejoin="round"/></svg>
+          <span data-i18n="navHome">Home</span>
+        </button>
+        <button type="button" class="nav-link" data-tab="accounts" id="side-tab-accounts">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+          <span data-i18n="navAccounts">Accounts</span>
+          <span class="nav-count" id="side-accounts-count">0</span>
+        </button>
+        <button type="button" class="nav-link" data-tab="grid" id="side-tab-grid">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg>
+          <span data-i18n="navGrid">Grid</span>
+        </button>
+        <button type="button" class="nav-link" data-tab="backup" id="side-tab-backup">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/></svg>
+          <span data-i18n="navBackup">Backup</span>
+        </button>
+      </nav>
+
+      <div class="sidebar-footer">
+        <button type="button" class="btn-primary full-width" id="side-btn-batch">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M12 5v14M5 12h14"/></svg>
+          <span data-i18n="batchCreate">Batch Create</span>
+        </button>
+        <p class="sidebar-hint" data-i18n="localOnlyHint">Data is saved locally in your browser.</p>
+      </div>
+    </aside>
+
+    <!-- Main Scrollable Viewport -->
+    <main class="main-content" id="main-content">
+      <!-- Top App Header -->
+      <header class="app-header">
+        <div class="header-row">
+          <div class="header-brand">
+            <div class="brand-badge mobile-only" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" class="icon-shield">
+                <path d="M12 3L19 5.8V11.2C19 15.8 16 19.2 12 21C8 19.2 5 15.8 5 11.2V5.8L12 3Z" fill="#ffffff" />
+                <path d="M9.1 12.1L11.2 14.2L15.2 9.9" stroke="#5b21b6" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" />
+              </svg>
+            </div>
+            <div>
+              <h1 class="page-title" data-i18n="appTitle">Multi Account Manager</h1>
+              <p class="page-subtitle" data-i18n="appSubtitle">All your accounts, one place — neatly organized.</p>
+            </div>
+          </div>
+          <div class="header-actions">
+            <button type="button" class="icon-btn" id="btn-theme-toggle" aria-label="Toggle color theme" title="Toggle theme">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" class="theme-icon-moon"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" class="theme-icon-sun"><circle cx="12" cy="12" r="5"/><line x1="12" y1="1" x2="12" y2="3"/><line x1="12" y1="21" x2="12" y2="23"/><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/><line x1="1" y1="12" x2="3" y2="12"/><line x1="21" y1="12" x2="23" y2="12"/><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/></svg>
+            </button>
+          </div>
+        </div>
+
+        <!-- Pill Language Switcher -->
+        <div class="lang-switch" role="group" aria-label="Language selector">
+          <button type="button" class="lang-pill active" id="lang-en" data-lang="en">ENGLISH</button>
+          <button type="button" class="lang-pill" id="lang-km" data-lang="km">ខ្មែរ</button>
+        </div>
+      </header>
+
+      <!-- TAB: HOME -->
+      <section class="tab-panel active" id="panel-home" aria-labelledby="side-tab-home">
+        <!-- Workspace Summary Card -->
+        <div class="surface-card workspace-card">
+          <div class="workspace-top">
+            <div>
+              <h2 class="card-heading" data-i18n="workspaceTitle">Your Digital Workspace</h2>
+              <p class="card-subtext" data-i18n="workspaceSubtitle">Tap an account to open its workspace.</p>
+            </div>
+            <div class="muse-logo-tile large" aria-hidden="true">
+              <svg viewBox="0 0 64 64" fill="none">
+                <path d="M12 43C15.5 29 20.5 18 24.5 18C27.5 18 24.5 39 27.5 39C30.5 39 36.5 18 40 18C43 18 39 39 42 39C44.5 39 49 27 52.5 21C51 31 50 41 53.5 43" stroke="#0077ed" stroke-width="5.5" stroke-linecap="round" stroke-linejoin="round" />
+              </svg>
+            </div>
+          </div>
+
+          <div class="stats-strip">
+            <div class="stat-item">
+              <span class="stat-value" id="stat-total">0</span>
+              <span class="stat-label" data-i18n="statTotal">Total</span>
+            </div>
+            <div class="stat-item">
+              <span class="stat-value stat-teal" id="stat-services">1</span>
+              <span class="stat-label" data-i18n="statServices">Services</span>
+            </div>
+            <div class="stat-item">
+              <span class="stat-value stat-green" id="stat-open">0</span>
+              <span class="stat-label" data-i18n="statOpen">Open</span>
+            </div>
+            <div class="stat-item">
+              <span class="stat-value stat-purple" id="stat-pinned">0</span>
+              <span class="stat-label" data-i18n="statPinned">Pinned</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Continue Banner -->
+        <div class="continue-banner" id="continue-banner">
+          <div class="continue-left">
+            <span class="continue-eyebrow" data-i18n="continueLabel">Continue</span>
+            <div class="continue-account">
+              <div class="muse-logo-tile" aria-hidden="true">
+                <svg viewBox="0 0 64 64" fill="none">
+                  <path d="M12 43C15.5 29 20.5 18 24.5 18C27.5 18 24.5 39 27.5 39C30.5 39 36.5 18 40 18C43 18 39 39 42 39C44.5 39 49 27 52.5 21C51 31 50 41 53.5 43" stroke="#0077ed" stroke-width="5.5" stroke-linecap="round" stroke-linejoin="round" />
+                </svg>
+              </div>
+              <div>
+                <div class="continue-name" id="continue-name">Muse 1</div>
+                <div class="continue-meta" id="continue-meta">Muse · just now</div>
+              </div>
+            </div>
+          </div>
+          <button type="button" class="btn-lime" id="btn-continue-open" data-i18n="openBtn">OPEN</button>
+        </div>
+
+        <!-- Quick Actions -->
+        <div class="section-header">
+          <h2 class="section-title" data-i18n="quickActions">Quick Actions</h2>
+          <button type="button" class="text-link" data-jump="accounts" id="btn-manage-all" data-i18n="manageAll">MANAGE ALL</button>
+        </div>
+        <div class="tools-grid">
+          <button type="button" class="tool-tile" id="qa-batch">
+            <span class="tool-icon bg-violet">
+              <svg viewBox="0 0 24 24" fill="none" stroke="#ffffff" stroke-width="2.2"><path d="M12 5v14M5 12h14"/></svg>
+            </span>
+            <span class="tool-label" data-i18n="batchCreate">Batch Create</span>
+          </button>
+          <button type="button" class="tool-tile" data-jump="grid" id="qa-grid">
+            <span class="tool-icon bg-indigo">
+              <svg viewBox="0 0 24 24" fill="none" stroke="#ffffff" stroke-width="2"><rect x="4" y="4" width="6.5" height="6.5" rx="1.2"/><rect x="13.5" y="4" width="6.5" height="6.5" rx="1.2"/><rect x="4" y="13.5" width="6.5" height="6.5" rx="1.2"/><rect x="13.5" y="13.5" width="6.5" height="6.5" rx="1.2"/></svg>
+            </span>
+            <span class="tool-label" data-i18n="navGrid">Grid</span>
+          </button>
+          <button type="button" class="tool-tile" data-jump="accounts" id="qa-accounts">
+            <span class="tool-icon bg-teal">
+              <svg viewBox="0 0 24 24" fill="none" stroke="#ffffff" stroke-width="2"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M19 8v6M22 11h-6"/></svg>
+            </span>
+            <span class="tool-label" data-i18n="addAccountShort">Add One</span>
+          </button>
+          <button type="button" class="tool-tile" data-jump="backup" id="qa-backup">
+            <span class="tool-icon bg-magenta">
+              <svg viewBox="0 0 24 24" fill="none" stroke="#ffffff" stroke-width="2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/></svg>
+            </span>
+            <span class="tool-label" data-i18n="navBackup">Backup</span>
+          </button>
+        </div>
+
+        <!-- Recent Accounts -->
+        <div class="section-header">
+          <h2 class="section-title" data-i18n="recentTitle">Recent</h2>
+          <button type="button" class="text-link" data-jump="accounts" data-i18n="seeAll">SEE ALL</button>
+        </div>
+        <div class="recent-grid" id="recent-grid"></div>
+
+        <!-- Account Preview List -->
+        <div class="section-header">
+          <h2 class="section-title"><span data-i18n="yourAccounts">Your Accounts</span> (<span id="home-accounts-count">0</span>)</h2>
+          <button type="button" class="btn-primary btn-sm" id="home-btn-add">+ <span data-i18n="addAccount">ADD ACCOUNT</span></button>
+        </div>
+        <div class="account-list" id="home-accounts-list"></div>
+        <button type="button" class="btn-primary full-width mt-md" data-jump="accounts" id="home-btn-see-all" data-i18n="seeAll">SEE ALL</button>
+      </section>
+
+      <!-- TAB: ACCOUNTS -->
+      <section class="tab-panel" id="panel-accounts" aria-labelledby="side-tab-accounts">
+        <div class="section-header compact">
+          <h2 class="section-title"><span data-i18n="yourAccounts">Your Accounts</span> (<span id="accounts-tab-count">0</span>)</h2>
+          <div class="header-btn-group">
+            <button type="button" class="btn-secondary btn-sm" id="btn-open-batch">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><rect x="3" y="3" width="8" height="8" rx="1.5"/><rect x="13" y="3" width="8" height="8" rx="1.5"/><rect x="3" y="13" width="8" height="8" rx="1.5"/><path d="M17 14v6M14 17h6"/></svg>
+              <span data-i18n="batchCreate">Batch Create</span>
+            </button>
+            <button type="button" class="btn-primary btn-sm" id="btn-open-add">
+              <span>+</span>
+              <span data-i18n="addAccount">ADD ACCOUNT</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- Search & Filter Bar -->
+        <div class="controls-card">
+          <div class="search-wrap">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+            <input type="search" id="accounts-search" class="search-input" data-i18n-placeholder="searchPlaceholder" placeholder="Search name, tag, email, or note..." autocomplete="off" />
+          </div>
+          <div class="filter-row">
+            <div class="chip-strip" id="accounts-filter-chips">
+              <button type="button" class="filter-chip active" data-filter="all" data-i18n="filterAll">All</button>
+              <button type="button" class="filter-chip" data-filter="open" data-i18n="filterOpen">Page open</button>
+              <button type="button" class="filter-chip" data-filter="never" data-i18n="filterNever">Never opened</button>
+              <button type="button" class="filter-chip" data-filter="pinned" data-i18n="filterPinned">Pinned</button>
+            </div>
+            <button type="button" class="btn-ghost btn-xs" id="btn-toggle-select" data-i18n="selectMode">Select</button>
+          </div>
+        </div>
+
+        <!-- Bulk Action Bar (hidden unless selectMode active) -->
+        <div class="bulk-bar hidden" id="bulk-bar">
+          <span class="bulk-count" id="bulk-count">0 selected</span>
+          <div class="bulk-actions">
+            <button type="button" class="btn-ghost btn-xs" id="bulk-select-all" data-i18n="selectAll">All</button>
+            <button type="button" class="btn-secondary btn-xs" id="bulk-pin" data-i18n="bulkPin">Pin</button>
+            <button type="button" class="btn-secondary btn-xs" id="bulk-close" data-i18n="bulkMarkIdle">Set Idle</button>
+            <button type="button" class="btn-danger btn-xs" id="bulk-delete" data-i18n="deleteBtn">Delete</button>
+          </div>
+        </div>
+
+        <div class="account-list" id="accounts-list"></div>
+      </section>
+
+      <!-- TAB: GRID -->
+      <section class="tab-panel" id="panel-grid" aria-labelledby="side-tab-grid">
+        <div class="section-header compact">
+          <h2 class="section-title" data-i18n="gridTitle">Workspace Grid</h2>
+          <div class="density-switch" role="group" aria-label="Grid density">
+            <button type="button" class="density-btn active" data-cols="auto" id="grid-cols-auto" data-i18n="gridAuto">Auto</button>
+            <button type="button" class="density-btn" data-cols="2" id="grid-cols-2">2×</button>
+            <button type="button" class="density-btn" data-cols="3" id="grid-cols-3">3×</button>
+          </div>
+        </div>
+
+        <div class="controls-card">
+          <div class="search-wrap">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+            <input type="search" id="grid-search" class="search-input" data-i18n-placeholder="searchPlaceholder" placeholder="Search name, tag, email, or note..." autocomplete="off" />
+          </div>
+          <div class="chip-strip" id="grid-filter-chips">
+            <button type="button" class="filter-chip active" data-filter="all" data-i18n="filterAll">All</button>
+            <button type="button" class="filter-chip" data-filter="open" data-i18n="filterOpen">Page open</button>
+            <button type="button" class="filter-chip" data-filter="pinned" data-i18n="filterPinned">Pinned</button>
+          </div>
+        </div>
+
+        <div class="workspace-grid" id="workspace-grid"></div>
+      </section>
+
+      <!-- TAB: BACKUP -->
+      <section class="tab-panel" id="panel-backup" aria-labelledby="side-tab-backup">
+        <div class="section-header compact">
+          <h2 class="section-title" data-i18n="backupTitle">Backup & Export</h2>
+        </div>
+
+        <!-- Storage Status Card -->
+        <div class="surface-card backup-status-card">
+          <div class="backup-stats">
+            <div>
+              <span class="backup-metric" id="backup-count">0</span>
+              <span class="stat-label" data-i18n="statTotal">Total</span>
+            </div>
+            <div>
+              <span class="backup-metric" id="backup-size">0 KB</span>
+              <span class="stat-label" data-i18n="storageSize">Local Size</span>
+            </div>
+            <div>
+              <span class="backup-metric small" id="backup-last">—</span>
+              <span class="stat-label" data-i18n="lastBackup">Last Backup</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Export Actions -->
+        <div class="backup-cards-grid">
+          <div class="surface-card action-card">
+            <div class="action-card-icon bg-violet">
+              <svg viewBox="0 0 24 24" fill="none" stroke="#ffffff" stroke-width="2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+            </div>
+            <h3 class="action-card-title" data-i18n="exportJsonTitle">Export JSON Backup</h3>
+            <p class="action-card-desc" data-i18n="exportJsonDesc">Download all profiles, tags, notes, and status history in a restorable JSON file.</p>
+            <button type="button" class="btn-primary full-width" id="btn-export-json" data-i18n="downloadJson">Download JSON</button>
+          </div>
+
+          <div class="surface-card action-card">
+            <div class="action-card-icon bg-teal">
+              <svg viewBox="0 0 24 24" fill="none" stroke="#ffffff" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="8" y1="13" x2="16" y2="13"/><line x1="8" y1="17" x2="16" y2="17"/></svg>
+            </div>
+            <h3 class="action-card-title" data-i18n="exportCsvTitle">Export CSV Spreadsheet</h3>
+            <p class="action-card-desc" data-i18n="exportCsvDesc">Open in Excel or Google Sheets with full Khmer UTF-8 support.</p>
+            <button type="button" class="btn-secondary full-width" id="btn-export-csv" data-i18n="downloadCsv">Download CSV</button>
+          </div>
+
+          <div class="surface-card action-card">
+            <div class="action-card-icon bg-indigo">
+              <svg viewBox="0 0 24 24" fill="none" stroke="#ffffff" stroke-width="2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/></svg>
+            </div>
+            <h3 class="action-card-title" data-i18n="importJsonTitle">Import Backup</h3>
+            <p class="action-card-desc" data-i18n="importJsonDesc">Restore from a previously exported JSON file. Choose Merge or Replace.</p>
+            <div class="import-controls">
+              <select id="import-mode" class="select-input" aria-label="Import mode">
+                <option value="merge" data-i18n="importMerge">Merge (keep existing)</option>
+                <option value="replace" data-i18n="importReplace">Replace all</option>
+              </select>
+              <label for="import-file-input" class="btn-primary full-width file-btn" data-i18n="chooseJsonFile">Choose JSON File</label>
+              <input type="file" id="import-file-input" accept=".json,application/json" hidden />
+            </div>
+          </div>
+
+          <div class="surface-card action-card">
+            <div class="action-card-icon bg-magenta">
+              <svg viewBox="0 0 24 24" fill="none" stroke="#ffffff" stroke-width="2"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
+            </div>
+            <h3 class="action-card-title" data-i18n="copyBackupTitle">Quick Copy / Manage</h3>
+            <p class="action-card-desc" data-i18n="copyBackupDesc">Copy JSON to clipboard for sharing, load sample Muse profiles, or clear local data.</p>
+            <div class="stack-sm">
+              <button type="button" class="btn-secondary full-width" id="btn-copy-json" data-i18n="copyJsonBtn">Copy JSON to Clipboard</button>
+              <button type="button" class="btn-ghost full-width" id="btn-load-sample" data-i18n="loadSampleBtn">Load Sample Profiles</button>
+              <button type="button" class="btn-danger-outline full-width" id="btn-clear-all" data-i18n="clearAllBtn">Clear All Accounts</button>
+            </div>
+          </div>
+        </div>
+
+        <p class="disclaimer-note" data-i18n="backupPrivacyNote">
+          Note: All profile records are stored strictly on your device (localStorage). Web browsers isolate cookies by domain rather than per card, so avoid saving raw passwords here.
+        </p>
+      </section>
+    </main>
+
+    <!-- Mobile Bottom Floating Pill Navigation -->
+    <nav class="bottom-nav" aria-label="Mobile navigation">
+      <button type="button" class="bottom-nav-item active" data-tab="home" id="mob-tab-home">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 10.5L12 3l9 7.5V20a1 1 0 0 1-1 1h-5.5v-6.5h-5V21H4a1 1 0 0 1-1-1v-9.5z" stroke-linejoin="round"/></svg>
+        <span data-i18n="navHome">Home</span>
+      </button>
+      <button type="button" class="bottom-nav-item" data-tab="accounts" id="mob-tab-accounts">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+        <span data-i18n="navAccounts">Accounts</span>
+      </button>
+      <button type="button" class="bottom-nav-item" data-tab="grid" id="mob-tab-grid">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg>
+        <span data-i18n="navGrid">Grid</span>
+      </button>
+      <button type="button" class="bottom-nav-item" data-tab="backup" id="mob-tab-backup">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/></svg>
+        <span data-i18n="navBackup">Backup</span>
+      </button>
+    </nav>
+  </div>
+
+  <!-- MODAL: Add / Edit Account -->
+  <div class="modal-backdrop hidden" id="modal-account" role="dialog" aria-modal="true" aria-labelledby="modal-account-title">
+    <div class="modal-sheet">
+      <div class="modal-header">
+        <h2 id="modal-account-title" data-i18n="addAccountModalTitle">Add Account Profile</h2>
+        <button type="button" class="icon-btn" data-close="modal-account" aria-label="Close">&times;</button>
+      </div>
+      <form id="form-account" class="modal-body">
+        <input type="hidden" id="field-id" />
+        <label class="form-field">
+          <span data-i18n="fieldName">Profile Name</span>
+          <input type="text" id="field-name" required maxlength="60" placeholder="e.g. Muse 12" />
+        </label>
+        <div class="form-row-2">
+          <label class="form-field">
+            <span data-i18n="fieldService">Service</span>
+            <input type="text" id="field-service" required maxlength="30" value="Muse" />
+          </label>
+          <label class="form-field">
+            <span data-i18n="fieldTag">Tag</span>
+            <input type="text" id="field-tag" maxlength="30" placeholder="muse" />
+          </label>
+        </div>
+        <label class="form-field">
+          <span data-i18n="fieldEmail">Account Email / Handle (optional)</span>
+          <input type="text" id="field-email" maxlength="100" placeholder="name@example.com" />
+        </label>
+        <label class="form-field">
+          <span data-i18n="fieldUrl">Workspace URL</span>
+          <input type="url" id="field-url" placeholder="https://muse.ai" value="https://muse.ai" />
+        </label>
+        <label class="form-field">
+          <span data-i18n="fieldNotes">Notes (optional)</span>
+          <textarea id="field-notes" rows="2" maxlength="300" placeholder="Workspace purpose or reminders..."></textarea>
+        </label>
+        <label class="checkbox-field">
+          <input type="checkbox" id="field-pinned" />
+          <span data-i18n="fieldPinned">Pin this account to the top</span>
+        </label>
+        <div class="modal-footer">
+          <button type="button" class="btn-secondary" data-close="modal-account" data-i18n="cancelBtn">Cancel</button>
+          <button type="submit" class="btn-primary" id="btn-save-account" data-i18n="saveBtn">Save Account</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- MODAL: Batch Profile Creator -->
+  <div class="modal-backdrop hidden" id="modal-batch" role="dialog" aria-modal="true" aria-labelledby="modal-batch-title">
+    <div class="modal-sheet">
+      <div class="modal-header">
+        <h2 id="modal-batch-title" data-i18n="batchModalTitle">Batch Create Profiles</h2>
+        <button type="button" class="icon-btn" data-close="modal-batch" aria-label="Close">&times;</button>
+      </div>
+      <form id="form-batch" class="modal-body">
+        <p class="modal-intro" data-i18n="batchModalIntro">Create multiple organized Muse workspace profiles in one step.</p>
+        <div class="form-row-2">
+          <label class="form-field">
+            <span data-i18n="batchPrefix">Name Prefix</span>
+            <input type="text" id="batch-prefix" required maxlength="30" value="Muse" />
+          </label>
+          <label class="form-field">
+            <span data-i18n="batchCount">Quantity (1–100)</span>
+            <input type="number" id="batch-count" min="1" max="100" value="5" required />
+          </label>
+        </div>
+        <div class="form-row-2">
+          <label class="form-field">
+            <span data-i18n="batchStart">Start Number</span>
+            <input type="number" id="batch-start" min="1" max="9999" value="1" required />
+          </label>
+          <label class="form-field">
+            <span data-i18n="fieldTag">Tag</span>
+            <input type="text" id="batch-tag" maxlength="30" value="muse" />
+          </label>
+        </div>
+        <div class="form-row-2">
+          <label class="form-field">
+            <span data-i18n="fieldService">Service</span>
+            <input type="text" id="batch-service" maxlength="30" value="Muse" required />
+          </label>
+          <label class="form-field">
+            <span data-i18n="fieldUrl">Workspace URL</span>
+            <input type="url" id="batch-url" value="https://muse.ai" />
+          </label>
+        </div>
+        <label class="checkbox-field">
+          <input type="checkbox" id="batch-pad" />
+          <span data-i18n="batchPadLabel">Pad numbers (e.g. Muse 01, Muse 02)</span>
+        </label>
+        <label class="checkbox-field">
+          <input type="checkbox" id="batch-pin" />
+          <span data-i18n="batchPinLabel">Pin all created profiles</span>
+        </label>
+        <div class="preview-box">
+          <span class="preview-label" data-i18n="batchPreviewLabel">Preview:</span>
+          <div class="preview-pills" id="batch-preview-pills"></div>
+        </div>
+        <div class="modal-footer">
+          <button type="button" class="btn-secondary" data-close="modal-batch" data-i18n="cancelBtn">Cancel</button>
+          <button type="submit" class="btn-primary" id="btn-run-batch" data-i18n="createProfilesBtn">Create Profiles</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- MODAL: Open Workspace Detail -->
+  <div class="modal-backdrop hidden" id="modal-workspace" role="dialog" aria-modal="true" aria-labelledby="ws-title">
+    <div class="modal-sheet">
+      <div class="modal-header">
+        <div class="ws-head-identity">
+          <div class="muse-logo-tile" aria-hidden="true">
+            <svg viewBox="0 0 64 64" fill="none">
+              <path d="M12 43C15.5 29 20.5 18 24.5 18C27.5 18 24.5 39 27.5 39C30.5 39 36.5 18 40 18C43 18 39 39 42 39C44.5 39 49 27 52.5 21C51 31 50 41 53.5 43" stroke="#0077ed" stroke-width="5.5" stroke-linecap="round" stroke-linejoin="round" />
+            </svg>
+          </div>
+          <div>
+            <h2 id="ws-title">Muse 1</h2>
+            <span class="ws-status-line" id="ws-status-line">● Page open</span>
+          </div>
+        </div>
+        <button type="button" class="icon-btn" data-close="modal-workspace" aria-label="Close">&times;</button>
+      </div>
+      <div class="modal-body">
+        <div class="ws-meta-grid">
+          <div class="ws-meta-item">
+            <span class="ws-meta-label" data-i18n="fieldService">Service</span>
+            <strong id="ws-service">Muse</strong>
+          </div>
+          <div class="ws-meta-item">
+            <span class="ws-meta-label" data-i18n="fieldTag">Tag</span>
+            <strong id="ws-tag">muse</strong>
+          </div>
+          <div class="ws-meta-item">
+            <span class="ws-meta-label" data-i18n="profileIdLabel">Profile ID</span>
+            <code id="ws-profile-id">—</code>
+          </div>
+          <div class="ws-meta-item">
+            <span class="ws-meta-label" data-i18n="fieldEmail">Account Email / Handle</span>
+            <strong id="ws-email">—</strong>
+          </div>
+        </div>
+
+        <label class="form-field">
+          <span data-i18n="fieldNotes">Notes</span>
+          <textarea id="ws-notes" rows="3" placeholder="Add session reminders..."></textarea>
+        </label>
+
+        <div class="ws-tip" data-i18n="wsBrowserTip">
+          Tip: Opening the link launches a new tab. For separate logins at the same time, use separate browser profiles or containers.
+        </div>
+
+        <div class="ws-actions">
+          <a id="ws-open-link" href="https://muse.ai" target="_blank" rel="noopener noreferrer" class="btn-lime-solid full-width" data-i18n="launchUrlBtn">Launch Workspace URL</a>
+          <div class="form-row-2">
+            <button type="button" class="btn-secondary" id="ws-copy-url" data-i18n="copyUrlBtn">Copy URL</button>
+            <button type="button" class="btn-secondary" id="ws-toggle-status" data-i18n="markIdleBtn">Mark Idle</button>
+          </div>
+          <div class="form-row-2">
+            <button type="button" class="btn-ghost" id="ws-edit-btn" data-i18n="editBtn">Edit Details</button>
+            <button type="button" class="btn-danger-outline" id="ws-delete-btn" data-i18n="deleteBtn">Delete</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL: Context Menu (3-dot) -->
+  <div class="modal-backdrop hidden" id="modal-menu" role="dialog" aria-modal="true" aria-labelledby="menu-title">
+    <div class="modal-sheet sheet-compact">
+      <div class="modal-header">
+        <h2 id="menu-title">Muse 1</h2>
+        <button type="button" class="icon-btn" data-close="modal-menu" aria-label="Close">&times;</button>
+      </div>
+      <div class="menu-list">
+        <button type="button" class="menu-item" id="menu-open" data-i18n="openWorkspace">Open workspace</button>
+        <button type="button" class="menu-item" id="menu-pin" data-i18n="pinToggle">Pin / Unpin</button>
+        <button type="button" class="menu-item" id="menu-status" data-i18n="statusToggle">Toggle Page open / Idle</button>
+        <button type="button" class="menu-item" id="menu-edit" data-i18n="editBtn">Edit Details</button>
+        <button type="button" class="menu-item" id="menu-duplicate" data-i18n="duplicateBtn">Duplicate profile</button>
+        <button type="button" class="menu-item" id="menu-export-one" data-i18n="exportSingleBtn">Export single JSON</button>
+        <button type="button" class="menu-item danger" id="menu-delete" data-i18n="deleteBtn">Delete</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast Notification -->
+  <div class="toast-container" id="toast-container" aria-live="polite"></div>
+
+  <script src="./app.js"></script>
+</body>
+</html>

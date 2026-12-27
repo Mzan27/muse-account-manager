@@ -1,0 +1,19 @@
+{
+  "name": "Multi Account Manager - Muse Workspace",
+  "short_name": "Muse Manager",
+  "description": "Mobile-first workspace manager for organizing Muse AI account profiles, batch creation, grid view, and JSON/CSV backup in English and Khmer.",
+  "start_url": "./index.html",
+  "display": "standalone",
+  "orientation": "portrait-primary",
+  "background_color": "#f2effc",
+  "theme_color": "#6528e0",
+  "lang": "en",
+  "icons": [
+    {
+      "src": "./icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}
